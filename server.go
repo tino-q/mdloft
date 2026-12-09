@@ -49,15 +49,16 @@ func (s *server) routes() http.Handler {
 	return loopbackOnly(s.canonicalRedirect(mux))
 }
 
-// canonicalRedirect sends requests for other host names to canonicalHost, keeping the port, path and query.
-// localhost and IP addresses are served as they are, so scripts that use them keep working.
+// canonicalRedirect sends page loads (GET / on another host name) to canonicalHost, keeping the port.
+// The API and assets answer under every name, so scripts that still use an old name keep working.
+// localhost and IP addresses are never redirected.
 func (s *server) canonicalRedirect(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		host, port := r.Host, ""
 		if h, p, err := net.SplitHostPort(r.Host); err == nil {
 			host, port = h, p
 		}
-		if s.canonicalHost == "" || strings.EqualFold(host, s.canonicalHost) || strings.EqualFold(host, "localhost") || net.ParseIP(host) != nil {
+		if s.canonicalHost == "" || r.URL.Path != "/" || (r.Method != http.MethodGet && r.Method != http.MethodHead) || strings.EqualFold(host, s.canonicalHost) || strings.EqualFold(host, "localhost") || net.ParseIP(host) != nil {
 			next.ServeHTTP(w, r)
 			return
 		}

@@ -357,20 +357,23 @@ func TestCanonicalHostRedirect(t *testing.T) {
 	s := newServer(t.TempDir())
 	s.canonicalHost = "mdloft.test"
 	h := s.routes()
-	for _, tc := range []struct{ host, want string }{
-		{"old.test", "http://mdloft.test/tree?root=work"},
-		{"old.test:8443", "http://mdloft.test:8443/tree?root=work"},
-		{"mdloft.test", ""},
-		{"localhost:7645", ""},
-		{"127.0.0.1:7645", ""},
+	for _, tc := range []struct{ method, path, host, want string }{
+		{"GET", "/", "old.test", "http://mdloft.test/"},
+		{"GET", "/?x=1", "old.test:8443", "http://mdloft.test:8443/?x=1"},
+		{"GET", "/tree?root=work", "old.test", ""},
+		{"GET", "/drafts", "old.test", ""},
+		{"POST", "/", "old.test", ""},
+		{"GET", "/", "mdloft.test", ""},
+		{"GET", "/", "localhost:7645", ""},
+		{"GET", "/", "127.0.0.1:7645", ""},
 	} {
-		r := httptest.NewRequest("GET", "/tree?root=work", nil)
+		r := httptest.NewRequest(tc.method, tc.path, nil)
 		r.Host = tc.host
 		r.RemoteAddr = "127.0.0.1:1234"
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)
 		if got := w.Header().Get("Location"); got != tc.want || (tc.want != "" && w.Code != http.StatusMovedPermanently) {
-			t.Fatalf("%s: code %d, location %q, want %q", tc.host, w.Code, got, tc.want)
+			t.Fatalf("%s %s %s: code %d, location %q, want %q", tc.method, tc.path, tc.host, w.Code, got, tc.want)
 		}
 	}
 }

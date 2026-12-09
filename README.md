@@ -55,7 +55,7 @@ mdloft [flags] [folder]
 | `-skills` | | Skills folder, for example `~/.claude/skills`. Adds the Skills view. |
 | `-drafting` | | Private folder for drafts. mdloft creates it with mode `0700`. Adds the Drafting view. |
 | `-prompts` | | Folder to scan for `CLAUDE.md` and `AGENTS.md` files in git repos. |
-| `-canonical-host` | | Host name to use, for example `mdloft.test`. Requests for other names redirect to it. `localhost` and IP addresses are not redirected. |
+| `-canonical-host` | | Host name to use, for example `mdloft.test`. Page loads under other names redirect to it. The API answers under every name, so old scripts keep working. `localhost` and IP addresses are not redirected. |
 | `-backup-dir` | `backups/deleted` beside the binary | Where deleted files are copied before they are removed. |
 | `-cert`, `-key` | | TLS certificate and key. With both, mdloft serves HTTPS. |
 
