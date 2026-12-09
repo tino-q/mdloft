@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mdloft</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <nav id="roots" aria-label="Document root"><a href="#/" data-root="work" class="active">Docs</a></nav>
+  <input id="search" type="search" placeholder="Search names and content" autocomplete="off" spellcheck="false">
+  <nav id="tree"></nav>
+  <nav id="results" hidden></nav>
+</aside>
+<main id="main">
+  <div id="banner" role="status" hidden></div>
+  <div id="toolbar" hidden>
+    <span id="file-name"></span>
+    <div class="file-actions">
+      <button id="edit" type="button" disabled>Edit</button>
+      <button id="save" type="button" hidden>Save</button>
+      <button id="cancel" type="button" hidden>Cancel</button>
+      <button id="delete" type="button" class="danger" hidden>Delete</button>
+    </div>
+  </div>
+  <textarea id="editor" aria-label="File source" spellcheck="false" hidden></textarea>
+  <section id="draft-panel" hidden>
+    <h1 id="draft-title"></h1>
+    <p id="draft-destination" class="placeholder"></p>
+    <div class="file-actions">
+      <span id="draft-status" role="status" aria-live="polite"></span>
+      <div class="draft-font-control">
+        <label for="draft-font-size">Text size</label>
+        <input id="draft-font-size" type="range" min="11" max="22" step="1" value="15">
+        <output id="draft-font-size-value" for="draft-font-size">15px</output>
+      </div>
+      <button id="draft-view" type="button">View</button>
+      <button id="draft-copy" type="button">Copy</button>
+      <button id="draft-retry" type="button" hidden>Retry save</button>
+    </div>
+    <textarea id="draft-message" aria-label="Draft message" spellcheck="true"></textarea>
+    <section id="draft-conflict" hidden>
+      <h2>Saved version changed</h2>
+      <p>Your message is still above. Autosave is paused. Compare the saved version below and keep any edits you need before saving your text.</p>
+      <textarea id="draft-latest" aria-label="Latest saved message" readonly></textarea>
+      <div class="file-actions">
+        <button id="draft-use-saved" type="button">Use saved text</button>
+        <button id="draft-use-local" type="button">Save my text</button>
+      </div>
+    </section>
+  </section>
+  <article id="content" class="markdown"><p class="placeholder">Select a file</p></article>
+</main>
+<dialog id="session-finder" aria-labelledby="session-finder-title">
+  <div class="session-finder-header">
+    <h1 id="session-finder-title">Find Claude session</h1>
+    <button id="session-close" type="button">Close</button>
+  </div>
+  <form id="session-search-form">
+    <label for="session-query">Search session text</label>
+    <div class="session-search-controls">
+      <input id="session-query" type="search" placeholder="Search session logs" autocomplete="off" spellcheck="false">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <p id="session-search-status" role="status" aria-live="polite" hidden></p>
+  <ul id="session-results"></ul>
+</dialog>
+<script src="/assets/marked.min.js"></script>
+<script src="/assets/mermaid-11.12.2.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

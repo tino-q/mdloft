@@ -1,0 +1,6 @@
+Mermaid 11.12.2
+Self-contained browser bundle: mermaid-11.12.2.min.js
+Source: https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js
+SHA-256: d0830a6c05546e9edb8fe20a8f545f3e0dc7c4c3134d584bad9c13a99d7a71e0
+License: MIT, see mermaid-LICENSE.txt. Bundled dependency notices remain in the bundle.
+No runtime CDN is required.
