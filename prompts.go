@@ -36,7 +36,9 @@ func (s *server) promptFiles() map[string]string {
 		add("Global/CLAUDE.md", s.promptGlobal)
 	}
 	if s.promptDev != "" {
-		add("dev/CLAUDE.md", filepath.Join(s.promptDev, "CLAUDE.md"))
+		// Files under the -prompts folder show under that folder's own name.
+		label := filepath.Base(s.promptDev)
+		add(label+"/CLAUDE.md", filepath.Join(s.promptDev, "CLAUDE.md"))
 		inRepo := make(map[string]bool)
 		filepath.WalkDir(s.promptDev, func(path string, entry fs.DirEntry, err error) error {
 			if err != nil {
@@ -54,7 +56,7 @@ func (s *server) promptFiles() map[string]string {
 			} else if inRepo[filepath.Dir(path)] && (entry.Name() == "CLAUDE.md" || entry.Name() == "AGENTS.md") {
 				rel, err := filepath.Rel(s.promptDev, path)
 				if err == nil {
-					add("dev/"+filepath.ToSlash(rel), path)
+					add(label+"/"+filepath.ToSlash(rel), path)
 				}
 			}
 			return nil
